@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel Login</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #1d252c;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-box {
+      background: #111820;
+      padding: 40px;
+      width: 340px;
+      border-radius: 8px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    .icon {
+      font-size: 50px;
+      color: #00d4b4;
+      margin-bottom: 10px;
+    }
+
+    .login-box h2 {
+      color: #ffffff;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+    }
+
+    .user-box {
+      position: relative;
+      margin-bottom: 30px;
+    }
+
+    .user-box input {
+      width: 100%;
+      padding: 10px 0;
+      font-size: 16px;
+      color: #00d4b4;
+      border: none;
+      border-bottom: 1px solid #00d4b4;
+      outline: none;
+      background: transparent;
+    }
+
+    .user-box label {
+      position: absolute;
+      top: 10px;
+      left: 0;
+      color: #999;
+      pointer-events: none;
+      transition: 0.5s;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .user-box input:focus ~ label,
+    .user-box input:valid ~ label {
+      top: -15px;
+      color: #00d4b4;
+      font-size: 11px;
+    }
+
+    .login-btn {
+      background: transparent;
+      color: #00d4b4;
+      border: 1px solid #00d4b4;
+      padding: 10px 40px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-btn:hover {
+      background: #00d4b4;
+      color: #111820;
+    }
+
+    /* Responsive (mobile-friendly) */
+    @media (max-width: 400px) {
+      .login-box {
+        width: 90%;
+        padding: 30px 20px;
+      }
+      .login-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <div class="icon">🔑</div>
+    <h2>ADMIN PANEL</h2>
+    <form method="post">
+      {% csrf_token %}
+      <div class="user-box">
+        <input type="text" name="username" required>
+        <label>USERNAME</label>
+      </div>
+      <div class="user-box">
+        <input type="password" name="password" required>
+        <label>PASSWORD</label>
+      </div>
+      <button type="submit" class="login-btn">LOGIN</button>
+    </form>
+  </div>
+</body>
+</html>

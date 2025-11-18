@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Bus</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 420px;
+            background: #fff;
+            margin: 60px auto;
+            padding: 25px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            border-radius: 6px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        .back-btn {
+            background: #555;
+        }
+
+        .back-btn:hover {
+            background: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Edit Bus</h2>
+
+    <!-- Search Bus Number -->
+    <label>Enter Bus Number</label>
+    <input type="text" placeholder="Enter Bus No to edit">
+
+    <button class="btn">Search</button>
+
+    <hr style="margin:25px 0;">
+
+    <!-- Edit Form -->
+    <label>Bus Number</label>
+    <input type="text" placeholder="Bus Number">
+
+    <label>Starting Place</label>
+    <input type="text" placeholder="Starting Place">
+
+    <label>Destination</label>
+    <input type="text" placeholder="Destination">
+
+    <label>Starting Time</label>
+    <input type="time">
+
+    <label>Reaching Time</label>
+    <input type="time">
+
+    <button class="btn">Update Bus</button>
+    <button class="btn back-btn">Back</button>
+</div>
+
+</body>
+</html>
