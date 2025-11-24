@@ -8,12 +8,17 @@ class Logintable(models.Model):
 
 class Bustable(models.Model):
     bus_no=models.CharField(max_length=20,null=True,blank=True)
-    latitute=models.FloatField(null=True,blank=True)
+    latitude=models.FloatField(null=True,blank=True)
     longitude=models.FloatField(null=True,blank=True)
     source=models.CharField(max_length=50,null=True,blank=True)
     destination=models.CharField(max_length=50,null=True,blank=True)
-    arrival=models.DateTimeField(auto_now_add=True)
-    departure=models.DateTimeField(auto_now_add=True)
+    arrival=models.CharField(max_length=50,null=True,blank=True)
+    departure=models.CharField(max_length=50,null=True,blank=True)
+    bus_name=models.CharField(max_length=20,null=True,blank=True)
+    status=models.CharField(max_length=20,null=True,blank=True)
+
+
+    
 class Usertable(models.Model):
     login_id=models.ForeignKey(Logintable,on_delete=models.CASCADE,null=True,blank=True)
     name=models.CharField(max_length=50,null=True,blank=True)
@@ -45,7 +50,7 @@ class Bookingtable(models.Model):
     bookingtime=models.DateTimeField(auto_now_add=True)
     status=models.CharField(max_length=50,null=True,blank=True)
     vehicle_no=models.ForeignKey(Vehicletable,on_delete=models.CASCADE,null=True,blank=True)
-class lifttable(models.Model):
+class Lifttable(models.Model):
     login_id=models.ForeignKey(Usertable,on_delete=models.CASCADE,null=True,blank=True)
     vehicle_no=models.ForeignKey(Vehicletable,on_delete=models.CASCADE,null=True,blank=True)
     seats=models.IntegerField(null=True,blank=True)

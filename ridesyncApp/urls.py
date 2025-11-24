@@ -17,18 +17,18 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
-from ridesyncApp.views import AddBus, Complaint, EditBus, LoginPage, ManageBus, RemoveUser, Replay, ViewFeedback, home
-
+from ridesyncApp.views import *
 urlpatterns = [
     path('LoginPage', LoginPage.as_view(), name="LoginPage"),
     path('ManageBus',ManageBus.as_view(), name="ManageBus"),
     path('AddBus',AddBus.as_view(), name="AddBus"),
-    path('EditBus',EditBus.as_view(), name="EditBus"),
+    path('EditBus/<int:id>',EditBus.as_view(), name="EditBus"),
     path('Complaint',Complaint.as_view(), name="Complaint"),
     path('ViewFeedback',ViewFeedback.as_view(), name="ViewFeedback"),
-    path('RemoveUser',RemoveUser.as_view(), name="RemoveUser"),
+    path('ViewUser',ViewUser.as_view(), name="ViewUser"),
     path('home',home.as_view(), name="home"),
     path('Replay/<int:id>',Replay.as_view(), name="Replay"),
+    path('DeleteBus/<int:id>',DeleteBus.as_view(),name = "DeleteBus")
 
 
 ]

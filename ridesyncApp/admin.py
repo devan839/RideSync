@@ -10,7 +10,7 @@ admin.site.register(Complainttable)
 admin.site.register(Feedbacktable)
 admin.site.register(Vehicletable)
 admin.site.register(Bookingtable)
-admin.site.register(lifttable)
+admin.site.register(Lifttable)
 admin.site.register(Ratingtable)
 
 
